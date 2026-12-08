@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Add task | Student Assignment Tracker{% endblock %}
+{% block main_class %}form-page{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('task_list') }}">← Back to my tasks</a><section class="panel">
+    <h1>{{ "Edit an assignment" if editing else "Add an assignment" }}</h1>
+    <p class="muted">Fill in the assignment details. Date assigned is optional.</p>
+    <form action="" method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+      <h2 class="form-section">Assignment details</h2><label for="assignment-name">Assignment name</label>
+      <input id="assignment-name" name="assignment_name" value="{{ task.get('assignment_name') if task.get('assignment_name') is not none else '' }}" type="text" maxlength="150" required>
+      <div class="grid">
+        <div><label for="course">Course</label><input id="course" name="course" value="{{ task.get('course') if task.get('course') is not none else '' }}" type="text" maxlength="100" placeholder="e.g. CS 210" required></div>
+        <div><label for="points">Point total</label><input id="points" name="point_total" value="{{ task.get('point_total') if task.get('point_total') is not none else '' }}" type="number" min="0" step="1" required></div>
+      </div>
+      <h2 class="form-section">Scheduling</h2><div class="grid">
+        <div><label for="date-added">Date added</label><input id="date-added" name="date_added" value="{{ task.get('date_added') if task.get('date_added') is not none else '' }}" type="date" required></div>
+        <div><label for="date-assigned">Date assigned (optional)</label><input id="date-assigned" name="date_assigned" value="{{ task.get('date_assigned') if task.get('date_assigned') is not none else '' }}" type="date"></div>
+        <div><label for="date-due">Date due</label><input id="date-due" name="date_due" value="{{ task.get('date_due') if task.get('date_due') is not none else '' }}" type="date" required></div>
+      </div>
+      <h2 class="form-section">Additional information</h2><label for="description">Description / notes</label>
+      <textarea id="description" name="description" maxlength="5000" placeholder="Instructions, links to remember, or other notes...">{{ task.get('description', '') }}</textarea>
+      <div class="actions">
+        <button type="submit">Save assignment</button>
+        <a class="button secondary" href="{{ url_for('task_list') }}">Cancel</a>
+      </div>
+    </form>
+
+  </section>
+{% endblock %}

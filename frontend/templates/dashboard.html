@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Student Assignment Tracker{% endblock %}
+{% block main_class %}{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow"></span><h1>Dashboard</h1><p class="muted">Welcome back, {{ g.user.name }}.</p></div><a class="button" href="{{ url_for('add_task') }}">+ New task</a></div>
+  <div class="overview-strip"><div><span class="eyebrow">UPCOMING · SHOWN BELOW</span><strong>{{ tasks|length }}</strong></div></div>
+  <section class="panel">
+    <h2>Upcoming assignments</h2><p class="muted">Your nearest deadlines</p>
+    <div class="table-responsive"><table class="table table-hover align-middle mb-0">
+      <thead><tr><th>Assignment</th><th>Course</th><th>Due date</th><th>Points</th></tr></thead>
+      <tbody>{% for task in tasks %}<tr><td class="task-name">{{ task.assignment_name }}</td><td><span class="pill">{{ task.course }}</span></td><td>{{ task.date_due.strftime('%B %d, %Y') }}</td><td>{{ task.point_total }}</td></tr>{% else %}<tr><td colspan="4" class="empty-state">No upcoming assignments.</td></tr>{% endfor %}</tbody>
+    </table></div>
+    <div class="actions">
+      <a class="button" href="{{ url_for('add_task') }}">Add assignment</a>
+      <a class="button secondary" href="{{ url_for('task_list') }}">View all assignments</a>
+    </div>
+  </section>
+{% endblock %}

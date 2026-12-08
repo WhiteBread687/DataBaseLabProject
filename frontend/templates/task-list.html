@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Task list | Student Assignment Tracker{% endblock %}
+{% block main_class %}{% endblock %}
+{% block content %}
+<div class="page-heading">
+<div>
+<h1>My tasks</h1>
+<p class="muted">Browse and organize your assignments.</p>
+</div>
+<a class="button" href="{{ url_for('add_task') }}">+ New task</a>
+</div>
+  <section class="panel">
+    <form action="" method="get">
+      <div class="grid">
+        <div>
+<label for="search">Search assignments</label>
+<input id="search" name="search" type="search" placeholder="Assignment name..." value="{{ search }}">
+</div>
+        <div>
+<label for="course">Course</label>
+<select id="course" name="course">
+<option value="">All courses</option>{% for item in courses %}<option value="{{ item.course }}" {% if item.course == course %}selected{% endif %}>{{ item.course }}</option>{% endfor %}</select>
+</div>
+        <div>
+<label for="sort">Sort by</label>
+<select id="sort" name="sort">{% for option in sorts %}<option {% if sort == option %}selected{% endif %}>{{ option }}</option>{% endfor %}</select>
+</div>
+      </div>
+      <div class="actions">
+<button type="submit">Apply filters</button>
+<a class="button secondary" href="{{ url_for('task_list') }}">Clear filters</a>
+</div>
+    </form>
+  </section>
+  <section class="panel">
+    <h2>Assignments</h2>
+<p class="muted">{{ tasks|length }} matching assignments</p>
+<div class="table-responsive">
+<table class="table table-hover align-middle mb-0">
+      <thead>
+<tr>
+<th>Assignment</th>
+<th>Course</th>
+<th>Due</th>
+<th>Points</th>
+<th>Description</th>
+<th>Actions</th>
+</tr>
+</thead>
+      <tbody>{% for task in tasks %}<tr>
+<td class="task-name">{{ task.assignment_name }}
+            {% if task.date_due < today %}
+                <span class="text-danger small fw-semibold ms-2">Overdue</span>
+            {% endif %}
+        </td>
+<td>
+<span class="pill">{{ task.course }}</span>
+</td>
+<td>{{ task.date_due.strftime('%B %d, %Y') }}</td>
+<td>{{ task.point_total }}</td>
+<td class="description">{{ task.description }}</td>
+<td>
+<div class="row-actions">
+<a class="edit-link" href="{{ url_for('edit_task', task_id=task.assignment_id) }}">Edit</a>
+<form method="post" action="{{ url_for('delete_task', task_id=task.assignment_id) }}" data-confirm="Delete this assignment?">
+<input type="hidden" name="csrf" value="{{ session.csrf }}">
+<button class="delete-button" type="submit">Delete</button>
+</form>
+</div>
+</td>
+</tr>{% else %}<tr>
+<td colspan="6" class="empty-state">No assignments found.</td>
+</tr>{% endfor %}</tbody>
+    </table>
+</div>
+  </section>
+{% endblock %}
